@@ -35,16 +35,40 @@ def jogada_valida(tabuleiro, linha, coluna, numero):
 
     return True                
 
+tabuleiro_inicial = [
+    [5, 3, 0, 0, 7, 0, 0, 0, 0],
+    [6, 0, 0, 1, 9, 5, 0, 0, 0],
+    [0, 9, 8, 0, 0, 0, 0, 6, 0],
+    [8, 0, 0, 0, 6, 0, 0, 0, 3],
+    [4, 0, 0, 8, 0, 3, 0, 0, 1],
+    [7, 0, 0, 0, 2, 0, 0, 0, 6],
+    [0, 6, 0, 0, 0, 0, 2, 8, 0],
+    [0, 0, 0, 4, 1, 9, 0, 0, 5],
+    [0, 0, 0, 0, 8, 0, 0, 7, 9],
+]
 
 tabuleiro = []
 
-for i in range(9):
-    numeros = [0] * 9
-    tabuleiro.append(numeros)
+for linha in tabuleiro_inicial:
+    tabuleiro.append(linha.copy())
 
-tabuleiro[0][0] = 5
 exibir_tabuleiro(tabuleiro)
 
-print("Mesma linha:", jogada_valida(tabuleiro, 0, 5, 5))     # deve dar False
-print("Mesmo quadrante:", jogada_valida(tabuleiro, 1, 1, 5)) # deve dar False
-print("Lugar livre:", jogada_valida(tabuleiro, 4, 4, 5))     # deve dar True
+while True:
+    continuar = input("Deseja continuar? (s/n)")
+    if continuar == "s":
+        linha = int(input("Qual a linha que deseja colocar o número?"))
+        coluna = int(input("Qual a coluna que deseja colocar o número?"))
+        numero = int(input("Qual o número que deseja colocar?"))
+
+        linha = linha - 1
+        coluna = coluna - 1
+
+        if tabuleiro_inicial[linha][coluna] != 0: 
+            print("Posição já tem número")
+        elif jogada_valida(tabuleiro, linha, coluna, numero):
+            print("Número colocado")
+        else:
+            print("Jogada inválida")
+    elif continuar == 'n':
+        break
