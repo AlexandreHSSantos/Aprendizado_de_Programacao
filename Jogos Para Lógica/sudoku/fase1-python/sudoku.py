@@ -57,6 +57,7 @@ exibir_tabuleiro(tabuleiro)
 while True:
     continuar = input("Deseja continuar? (s/n)")
     if continuar == "s":
+        exibir_tabuleiro(tabuleiro)
         linha = int(input("Qual a linha que deseja colocar o número?"))
         coluna = int(input("Qual a coluna que deseja colocar o número?"))
         numero = int(input("Qual o número que deseja colocar?"))
@@ -68,6 +69,7 @@ while True:
             print("Posição já tem número")
         elif jogada_valida(tabuleiro, linha, coluna, numero):
             print("Número colocado")
+            tabuleiro[linha][coluna] = numero
         else:
             print("Jogada inválida")
     elif continuar == 'n':
