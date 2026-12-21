@@ -42,4 +42,9 @@ for i in range(9):
     numeros = [0] * 9
     tabuleiro.append(numeros)
 
+tabuleiro[0][0] = 5
 exibir_tabuleiro(tabuleiro)
+
+print("Mesma linha:", jogada_valida(tabuleiro, 0, 5, 5))     # deve dar False
+print("Mesmo quadrante:", jogada_valida(tabuleiro, 1, 1, 5)) # deve dar False
+print("Lugar livre:", jogada_valida(tabuleiro, 4, 4, 5))     # deve dar True
