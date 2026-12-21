@@ -12,9 +12,29 @@ def exibir_tabuleiro(tabuleiro):
                 print(".", end = " ")
             else:
                 print(valor, end = " ")
-                    
-                    
+
         print()
+
+def jogada_valida(tabuleiro, linha, coluna, numero):
+    #1. Checa a LINHA (linha fica fixa, coluna j anda de 0 até 8)
+    for j in range(9):
+        if tabuleiro[linha][j] == numero:
+            return False
+    #2. Checa a COLUNA (coluna fica fixa, linha i anda de 0 até 8)
+    for i in range(9):
+        if tabuleiro[i][coluna] == numero:
+            return False
+    #3. Checa o QUADRANTE 3x3
+    inicio_linha = (linha // 3) * 3
+    inicio_coluna = (coluna // 3) * 3
+
+    for i in range(inicio_linha, inicio_linha + 3):
+        for j in range(inicio_coluna, inicio_coluna + 3):
+            if tabuleiro[i][j] == numero:
+                return False
+
+    return True                
+
 
 tabuleiro = []
 
