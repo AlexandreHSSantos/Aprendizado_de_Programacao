@@ -33,7 +33,15 @@ def jogada_valida(tabuleiro, linha, coluna, numero):
             if tabuleiro[i][j] == numero:
                 return False
 
-    return True                
+    return True
+
+def verificar_vitoria(tabuleiro):
+    for i in range(9):        
+        for j in range(9):
+            if tabuleiro[i][j] == 0:
+                return False
+
+    return True             
 
 tabuleiro_inicial = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
@@ -58,19 +66,33 @@ while True:
     continuar = input("Deseja continuar? (s/n)")
     if continuar == "s":
         exibir_tabuleiro(tabuleiro)
-        linha = int(input("Qual a linha que deseja colocar o número?"))
-        coluna = int(input("Qual a coluna que deseja colocar o número?"))
-        numero = int(input("Qual o número que deseja colocar?"))
+        try:
+            linha = int(input("Qual a linha que deseja colocar o número?"))
+            coluna = int(input("Qual a coluna que deseja colocar o número?"))
+            numero = int(input("Qual o número que deseja colocar?"))
 
-        linha = linha - 1
-        coluna = coluna - 1
+            linha = linha - 1
+            coluna = coluna - 1
+            if linha < 0 or linha > 8 or coluna < 0 or coluna > 8 or numero < 0 or numero > 9:
+                print("Digite linha e coluna de 1 a 9, e número de 0 a 9!")
+                continue
 
-        if tabuleiro_inicial[linha][coluna] != 0: 
-            print("Posição já tem número")
-        elif jogada_valida(tabuleiro, linha, coluna, numero):
-            print("Número colocado")
-            tabuleiro[linha][coluna] = numero
-        else:
-            print("Jogada inválida")
+            if tabuleiro_inicial[linha][coluna] != 0: 
+                print("Número pré definido")
+            elif numero == 0:
+                tabuleiro[linha][coluna] = 0
+                print("Número apagado")
+            elif jogada_valida(tabuleiro, linha, coluna, numero):
+                print("Número colocado")
+                tabuleiro[linha][coluna] = numero
+            else:
+                print("Jogada inválida")
+
+            if verificar_vitoria(tabuleiro) == True:
+                print("Parabéns! Você ganhou!!")
+                exibir_tabuleiro(tabuleiro)
+                break
+        except ValueError:
+            print("Entrada inválida! Digite apenas números inteiros.")
     elif continuar == 'n':
         break
